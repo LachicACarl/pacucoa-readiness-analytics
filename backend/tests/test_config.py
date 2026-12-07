@@ -21,6 +21,7 @@ def test_settings_reject_short_or_placeholder_secret() -> None:
         )
 
 
-def test_settings_require_database_url() -> None:
+def test_settings_require_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     with pytest.raises(ValidationError):
         Settings(app_secret_key="s" * 40)
