@@ -23,7 +23,7 @@ jobs:
       - name: Install backend
         run: python -m pip install -e "./backend[dev]"
       - name: Ruff
-        run: ruff check backend/app backend/tests backend/alembic
+        run: python -m ruff check backend/app backend/tests backend/alembic
       - name: Pytest
         env:
           APP_SECRET_KEY: ci-only-secret-not-for-production-000000000000
