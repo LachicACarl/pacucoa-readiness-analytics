@@ -8,6 +8,8 @@ import sqlalchemy as sa
 
 from alembic import op
 
+from alembic import op
+
 revision = "5a3e9c2d1f70"
 down_revision = "81c21881ac88"
 branch_labels = None
