@@ -60,7 +60,7 @@ def api_health() -> dict[str, str]:
 
 
 @app.get("/api/v1/health/database", tags=["health"])
-def database_health() -> dict[str, str]:
+def database_health() -> dict[str, str] | JSONResponse:
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
