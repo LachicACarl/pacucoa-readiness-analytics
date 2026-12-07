@@ -24,12 +24,11 @@ def test_versioned_health() -> None:
 
 def test_database_health_reports_unavailable_without_leaking_details(monkeypatch: pytest.MonkeyPatch) -> None:
     from sqlalchemy.exc import OperationalError
-    from app.main import database_health
 
     def fail_connect():
         raise OperationalError("SELECT 1", {}, Exception("private database details"))
 
     monkeypatch.setattr("app.main.engine.connect", fail_connect)
-    result = database_health()
-    assert result.status_code == 503
-    assert "private database details" not in result.body.decode()
+    response = client.get("/api/v1/health/database")
+    assert response.status_code == 503
+    assert "private database details" not in response.text
