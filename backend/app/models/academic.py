@@ -1,4 +1,4 @@
-import uuid
+﻿import uuid
 from datetime import date
 
 from sqlalchemy import Date, ForeignKey, String, UniqueConstraint
@@ -29,6 +29,7 @@ class AcademicProgram(Base, UUIDPrimaryKey, Timestamped):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     code: Mapped[str] = mapped_column(String(40), nullable=False)
     degree_level: Mapped[str | None] = mapped_column(String(50))
+    status: Mapped[str] = mapped_column(String(40), default="active", server_default="active", nullable=False)
 
 
 class AccreditationCycle(Base, UUIDPrimaryKey, Timestamped):
